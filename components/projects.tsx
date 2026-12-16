@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { ArrowUpRight, ExternalLink, Layers, Cpu, CheckCircle } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
@@ -8,28 +8,30 @@ import { GithubIcon } from '@/components/brand-icons'
 import { projects, profile, type Project } from '@/lib/site-data'
 import { withBasePath } from '@/lib/base-path'
 
-function useImageCycle(length: number, intervalMs = 3000) {
-  const [activeIndex, setActiveIndex] = useState(0)
+function useImageCycle(length: number, intervalMs = 3500) {
+  const [state, setState] = useState({ active: 0, prev: 0 })
 
   useEffect(() => {
     if (length < 2) return
     const id = setInterval(() => {
-      setActiveIndex((i) => (i + 1) % length)
+      setState((s) => ({ active: (s.active + 1) % length, prev: s.active }))
     }, intervalMs)
     return () => clearInterval(id)
   }, [length, intervalMs])
 
-  return activeIndex
+  return state
 }
 
 function ScreenContent({
   project,
   gallery,
   activeIndex,
+  prevIndex = 0,
 }: {
   project: Project
   gallery: string[]
   activeIndex: number
+  prevIndex?: number
 }) {
   if (gallery.length === 0) {
     return (
@@ -50,13 +52,18 @@ function ScreenContent({
           src={withBasePath(src)}
           alt={`${project.title} screenshot ${i + 1}`}
           fill
-          className={`object-cover object-top transition-opacity duration-1000 ease-in-out group-hover:scale-105 ${
-            i === activeIndex ? 'opacity-100' : 'opacity-0'
+          sizes="(min-width: 1024px) 640px, 90vw"
+          className={`object-cover object-top transition-opacity duration-700 ease-in-out ${
+            i === activeIndex
+              ? 'z-[2] opacity-100'
+              : i === prevIndex
+                ? 'z-[1] opacity-100'
+                : 'z-0 opacity-0'
           }`}
         />
       ))}
       {gallery.length > 1 && (
-        <div className="pointer-events-none absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/30 px-2.5 py-1.5 backdrop-blur-sm">
+        <div className="pointer-events-none absolute bottom-2.5 left-1/2 z-30 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/40 px-2 py-1 backdrop-blur-sm">
           {gallery.map((src, i) => (
             <span
               key={src}
@@ -71,94 +78,57 @@ function ScreenContent({
   )
 }
 
-const TILT_REST = { rx: 8, ry: 0, scale: 1 }
-
 function Laptop3DMockup({
   project,
   gallery,
   activeIndex,
+  prevIndex,
 }: {
   project: Project
   gallery: string[]
   activeIndex: number
+  prevIndex: number
 }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [tilt, setTilt] = useState(TILT_REST)
-
-  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    const rect = ref.current?.getBoundingClientRect()
-    if (!rect) return
-    const px = (e.clientX - rect.left) / rect.width
-    const py = (e.clientY - rect.top) / rect.height
-    setTilt({
-      rx: 8 - py * 16,
-      ry: (px - 0.5) * 14,
-      scale: 1.03,
-    })
-  }
-
   return (
-    <div className="w-full [perspective:1600px]">
-      <div
-        ref={ref}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={() => setTilt(TILT_REST)}
-        style={{ transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(${tilt.scale})` }}
-        className="group relative mx-auto transition-transform duration-300 ease-out will-change-transform"
-      >
-        {/* Lid: aluminium shell + dark bezel */}
-        <div className="rounded-t-[14px] bg-gradient-to-b from-slate-500 to-slate-700 p-[3px] shadow-[0_22px_45px_-12px_rgba(0,0,0,0.65)]">
-          <div className="relative rounded-t-[12px] bg-[#0b0b0d] px-[10px] pb-[10px] pt-[18px]">
-            {/* Camera notch */}
-            <div className="absolute left-1/2 top-0 h-[16px] w-[110px] -translate-x-1/2 rounded-b-[8px] bg-[#0b0b0d]">
-              <span className="absolute left-1/2 top-[5px] h-[4px] w-[4px] -translate-x-1/2 rounded-full bg-slate-700 ring-1 ring-slate-600/60" />
-            </div>
+    <div className="w-full">
+      <div className="group relative mx-auto max-w-[720px] transition-transform duration-500 ease-out hover:-translate-y-1">
+        {/* Lid: thin silver shell + black bezel */}
+        <div className="rounded-t-[16px] bg-gradient-to-b from-slate-300 to-slate-400 p-[2px] shadow-[0_30px_60px_-30px_rgba(15,23,42,0.55)] dark:from-slate-500 dark:to-slate-600">
+          <div className="relative rounded-t-[14px] bg-[#0a0a0c] p-[9px] pt-[14px]">
+            {/* Camera */}
+            <span className="absolute left-1/2 top-[5px] h-[4px] w-[4px] -translate-x-1/2 rounded-full bg-slate-700 ring-1 ring-slate-600/60" />
 
             {/* Display */}
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-card">
-              {/* Browser chrome */}
-              <div className="absolute inset-x-0 top-0 z-10 flex items-center gap-2 bg-slate-900/95 px-2.5 py-1.5 backdrop-blur">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-                  <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-                  <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[6px] bg-white">
+              {/* Slim browser chrome */}
+              <div className="absolute inset-x-0 top-0 z-10 flex h-6 items-center gap-2 border-b border-slate-200 bg-slate-100 px-2.5">
+                <div className="flex items-center gap-1">
+                  <span className="h-[7px] w-[7px] rounded-full bg-[#ff5f57]" />
+                  <span className="h-[7px] w-[7px] rounded-full bg-[#febc2e]" />
+                  <span className="h-[7px] w-[7px] rounded-full bg-[#28c840]" />
                 </div>
-                <span className="mx-auto max-w-[70%] truncate rounded bg-slate-800/80 px-2 py-0.5 font-mono text-[9px] text-slate-400">
+                <span className="mx-auto max-w-[60%] truncate rounded-md bg-white px-3 py-[2px] text-center font-sans text-[9px] font-medium text-slate-500 ring-1 ring-slate-200">
                   {project.browserUrl ?? 'cloud.aws.amazon.com/console'}
                 </span>
+                <span className="w-[31px]" aria-hidden />
               </div>
 
-              <div className="absolute inset-0 top-[26px]">
-                <ScreenContent project={project} gallery={gallery} activeIndex={activeIndex} />
-              </div>
-
-              {/* Screen glare */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-br from-white/10 via-transparent to-transparent"
-              />
-
-              <div className="absolute inset-0 z-30 flex items-end bg-gradient-to-t from-slate-950/85 via-transparent to-transparent p-4 opacity-0 transition-opacity group-hover:opacity-100">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">
-                  <CheckCircle className="h-3.5 w-3.5" /> Production Ready
-                </span>
+              <div className="absolute inset-0 top-6">
+                <ScreenContent
+                  project={project}
+                  gallery={gallery}
+                  activeIndex={activeIndex}
+                  prevIndex={prevIndex}
+                />
               </div>
             </div>
           </div>
         </div>
 
-        {/* Base deck: slight outward flare, like a real hinge + wrist rest */}
-        <div className="relative">
-          <div className="mx-auto h-[10px] w-[102%] -translate-x-[1%] rounded-b-[10px] bg-gradient-to-b from-slate-400 via-slate-500 to-slate-700 shadow-[0_10px_18px_-6px_rgba(0,0,0,0.6)]" />
-          {/* Trackpad notch */}
-          <div className="mx-auto h-[5px] w-[16%] rounded-b-[7px] bg-gradient-to-b from-slate-600 to-slate-700" />
+        {/* Base: hinge lip with thumb notch */}
+        <div className="relative mx-auto h-[12px] w-[108%] -translate-x-[4%] rounded-b-[14px] bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 shadow-[0_14px_24px_-10px_rgba(15,23,42,0.5)] dark:from-slate-500 dark:via-slate-600 dark:to-slate-700">
+          <span className="absolute left-1/2 top-0 h-[4px] w-[18%] -translate-x-1/2 rounded-b-[6px] bg-slate-500/70 dark:bg-slate-800/70" />
         </div>
-
-        {/* Contact shadow */}
-        <span
-          aria-hidden
-          className="pointer-events-none mx-auto mt-2 block h-6 w-[85%] rounded-[50%] bg-black/45 blur-xl"
-        />
       </div>
     </div>
   )
@@ -192,14 +162,19 @@ function Tablet3DMockup({
 function ProjectMockup({ project }: { project: Project }) {
   const gallery = project.images && project.images.length > 0 ? project.images : project.image ? [project.image] : []
   const captions = project.imageCaptions ?? []
-  const activeIndex = useImageCycle(gallery.length)
+  const { active: activeIndex, prev: prevIndex } = useImageCycle(gallery.length)
 
   return (
     <div>
       {project.device === 'tablet' ? (
         <Tablet3DMockup project={project} gallery={gallery} activeIndex={activeIndex} />
       ) : (
-        <Laptop3DMockup project={project} gallery={gallery} activeIndex={activeIndex} />
+        <Laptop3DMockup
+          project={project}
+          gallery={gallery}
+          activeIndex={activeIndex}
+          prevIndex={prevIndex}
+        />
       )}
 
       {/* Synced caption, crossfades with the active screenshot */}
