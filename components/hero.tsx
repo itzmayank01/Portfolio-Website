@@ -30,18 +30,6 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8">
         {/* Left Column: Bold Copy & CTAs */}
         <div className="z-10">
-          {/* Current role */}
-          <a
-            href="#experience"
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-border bg-card/80 px-4 py-1.5 text-xs font-semibold text-foreground shadow-sm backdrop-blur transition-colors hover:border-primary/50"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            {profile.currentMode} {profile.currentRole} @ {profile.currentCompany}
-          </a>
-
           {/* Main Bold Headline */}
           <h1 className="font-display text-4xl sm:text-5xl lg:text-[64px] font-black leading-[1.08] tracking-tight text-balance text-foreground">
             Building Resilient{' '}

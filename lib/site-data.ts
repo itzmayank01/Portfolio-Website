@@ -1,9 +1,6 @@
 export const profile = {
   name: 'Mayank Thakur',
   role: 'DevOps & Cloud Engineer',
-  currentRole: 'DevOps Engineer Intern',
-  currentCompany: 'Xebia',
-  currentMode: 'Remote',
   tagline: 'Building reliable, secure and automated cloud infrastructure.',
   location: 'Dehradun, India',
   email: 'mayankthakur9181@gmail.com',
