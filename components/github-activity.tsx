@@ -14,10 +14,10 @@ const MONTH_NAMES = [
 
 const LEVEL_COLORS = [
   'bg-muted/40 dark:bg-[#161b22] border-transparent',
-  'bg-emerald-950/70 dark:bg-[#0e4429] border-emerald-800/30',
-  'bg-emerald-700/80 dark:bg-[#006d32] border-emerald-600/40',
-  'bg-emerald-500 dark:bg-[#26a641] border-emerald-400/50',
-  'bg-emerald-400 dark:bg-[#39d353] border-emerald-300 shadow-[0_0_8px_rgba(57,211,83,0.6)]',
+  'bg-[#9be9a8] dark:bg-[#0e4429] border-transparent',
+  'bg-[#40c463] dark:bg-[#006d32] border-transparent',
+  'bg-[#30a14e] dark:bg-[#26a641] border-transparent',
+  'bg-[#216e39] dark:bg-[#39d353] border-transparent',
 ]
 
 const handle = profile.github.replace('https://github.com/', '').replace(/\/+$/, '')

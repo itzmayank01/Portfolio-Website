@@ -9,8 +9,6 @@ import { GithubActivity } from '@/components/github-activity'
 import { ExperienceSection } from '@/components/experience'
 import { Certifications } from '@/components/certifications'
 import { AwsCertifications } from '@/components/aws-certifications'
-import { AwsFeedback } from '@/components/aws-feedback'
-import { SocialCta } from '@/components/social-cta'
 import { Contact } from '@/components/contact'
 import { Footer } from '@/components/footer'
 
@@ -21,16 +19,14 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <GithubActivity />
-        <AwsCertifications />
         <TechMarquee />
         <About />
+        <ExperienceSection />
         <TechStack />
         <Projects />
-        <ExperienceSection />
         <Certifications />
-        <AwsFeedback />
-        <SocialCta />
+        <AwsCertifications />
+        <GithubActivity />
         <Contact />
       </main>
       <Footer />

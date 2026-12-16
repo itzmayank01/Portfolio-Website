@@ -1,6 +1,9 @@
 export const profile = {
   name: 'Mayank Thakur',
   role: 'DevOps & Cloud Engineer',
+  currentRole: 'DevOps Engineer Intern',
+  currentCompany: 'Xebia',
+  currentMode: 'Remote',
   tagline: 'Building reliable, secure and automated cloud infrastructure.',
   location: 'Dehradun, India',
   email: 'mayankthakur9181@gmail.com',
@@ -98,8 +101,8 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    company: 'Groove Innovations',
-    role: 'DevOps Engineer Intern',
+    company: 'Xebia',
+    role: 'Remote DevOps Engineer Intern',
     period: 'May 2026 — Present',
     points: [
       'Automated security vulnerability detection for Docker images and dependencies with Trivy and Snyk, preventing 5+ critical incidents.',
@@ -247,9 +250,10 @@ export const education = {
 
 export const navLinks = [
   { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Stack', href: '#stack' },
   { label: 'Projects', href: '#work' },
-  { label: 'GitHub Activity', href: '#activity' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Certifications', href: '#certifications' },
+  { label: 'Activity', href: '#activity' },
   { label: 'Contact', href: '#contact' },
 ]

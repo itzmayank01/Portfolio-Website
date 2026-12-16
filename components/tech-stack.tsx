@@ -11,6 +11,7 @@ type TechItem = {
 
 type TechCategory = {
   category: string
+  blurb: string
   emoji?: string
   logo?: string
   color: string
@@ -21,42 +22,46 @@ type TechCategory = {
 const TECH_CATEGORIES: TechCategory[] = [
   {
     category: 'Cloud & Infrastructure',
+    blurb: 'Provisioning & platforms',
     emoji: '☁️',
     color: 'from-amber-500/20 to-orange-500/10',
     borderColor: 'group-hover:border-amber-500/50',
     items: [
-      { name: 'Amazon Web Services', tag: 'Expert', logo: '/logos/aws.svg' },
-      { name: 'Terraform (IaC)', tag: 'Advanced', logo: '/logos/terraform.svg' },
-      { name: 'Google Cloud Platform', tag: 'Associate', logo: '/logos/googlecloud.svg' },
+      { name: 'Amazon Web Services', tag: 'Certified', logo: '/logos/aws.svg' },
+      { name: 'Terraform (IaC)', tag: 'IaC', logo: '/logos/terraform.svg' },
+      { name: 'Google Cloud Platform', tag: 'Certified', logo: '/logos/googlecloud.svg' },
       { name: 'Linux Administration', tag: 'Core', logo: '/logos/linux.svg' },
     ],
   },
   {
     category: 'Containers & Orchestration',
+    blurb: 'Packaging & running workloads',
     logo: '/logos/container.svg',
     color: 'from-sky-500/20 to-blue-500/10',
     borderColor: 'group-hover:border-sky-500/50',
     items: [
-      { name: 'Kubernetes (K8s)', tag: 'Advanced', logo: '/logos/kubernetes.svg' },
-      { name: 'Docker Containers', tag: 'Expert', logo: '/logos/docker.svg' },
-      { name: 'Amazon EKS / ECS', tag: 'Production', logo: '/logos/aws.svg' },
+      { name: 'Kubernetes (K8s)', tag: 'Orchestration', logo: '/logos/kubernetes.svg' },
+      { name: 'Docker Containers', tag: 'Containers', logo: '/logos/docker.svg' },
+      { name: 'Amazon EKS / ECS', tag: 'Managed K8s', logo: '/logos/aws.svg' },
       { name: 'Helm & ArgoCD', tag: 'GitOps', logo: '/logos/helm.svg' },
     ],
   },
   {
     category: 'CI/CD & DevSecOps',
+    blurb: 'Delivery & security gates',
     logo: '/logos/devops-loop.svg',
     color: 'from-emerald-500/20 to-teal-500/10',
     borderColor: 'group-hover:border-emerald-500/50',
     items: [
-      { name: 'GitHub Actions', tag: 'Automated', logo: '/logos/github.svg' },
+      { name: 'GitHub Actions', tag: 'CI/CD', logo: '/logos/github.svg' },
       { name: 'Jenkins Pipelines', tag: 'CI/CD', logo: '/logos/jenkins.svg' },
       { name: 'Trivy & Snyk', tag: 'Security', logo: '/logos/trivy.svg' },
-      { name: 'SonarQube Quality', tag: 'Static Code', logo: '/logos/sonarqube.svg' },
+      { name: 'SonarQube Quality', tag: 'Code Quality', logo: '/logos/sonarqube.svg' },
     ],
   },
   {
     category: 'Observability & Code',
+    blurb: 'Monitoring & automation',
     logo: '/logos/observability.svg',
     color: 'from-purple-500/20 to-indigo-500/10',
     borderColor: 'group-hover:border-purple-500/50',
@@ -78,7 +83,7 @@ export function TechStack() {
             Production <span className="text-primary">Cloud Stack</span>
           </h2>
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted-foreground">
-            Tools and technologies I use daily to build, deploy, and monitor cloud infrastructure at scale.
+            The tools I use to build, ship, secure and monitor cloud infrastructure.
           </p>
         </Reveal>
 
@@ -117,7 +122,7 @@ export function TechStack() {
                     <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
                       {cat.category}
                     </h3>
-                    <p className="text-xs text-muted-foreground font-medium">Enterprise Cloud Ready</p>
+                    <p className="text-xs text-muted-foreground font-medium">{cat.blurb}</p>
                   </div>
                 </div>
 

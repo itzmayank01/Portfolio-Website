@@ -7,8 +7,11 @@ export function ExperienceSection() {
     <section id="experience" className="px-4 py-20 sm:py-28">
       <div className="mx-auto max-w-4xl">
         <Reveal className="max-w-2xl">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-primary">
+            Experience
+          </p>
           <h2 className="mt-3 text-balance font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Where I&apos;ve shipped
+            Professional experience
           </h2>
         </Reveal>
  
@@ -29,7 +32,7 @@ export function ExperienceSection() {
                     <h3 className="font-display text-lg font-semibold">
                       {job.role}
                     </h3>
-                    <p className="text-sm text-muted-foreground">{job.company}</p>
+                    <p className="text-sm font-medium text-foreground/80">{job.company}</p>
                   </div>
                 </div>
                 <span className="rounded-full border border-border bg-secondary px-3 py-1 font-mono text-xs text-muted-foreground">
