@@ -105,9 +105,10 @@ export const experience: Experience[] = [
     role: 'Remote DevOps Engineer Intern',
     period: 'May 2026 — Present',
     points: [
-      'Automated security vulnerability detection for Docker images and dependencies with Trivy and Snyk, preventing 5+ critical incidents.',
-      'Engineered CI/CD pipelines using Docker, AWS, Jenkins, Terraform and GitHub, reducing deployment failures by 30%.',
-      'Collaborated with 8+ developers on DevSecOps best practices, cutting security vulnerabilities by 85%.',
+      'Implemented security vulnerability detection for Docker images and open-source dependencies using Trivy and Snyk, preventing over 5 critical security incidents.',
+      'Engineered CI/CD pipelines using Docker, AWS, Jenkins, Terraform, and GitHub, reducing deployment failures by 30%.',
+      'Collaborated with 8+ developers to implement DevSecOps best practices, reducing security vulnerabilities by 85%.',
+      'Built a SonarQube POC with quality gates and PR decoration in GitHub Actions CI/CD for Python microservices.',
     ],
   },
   {
