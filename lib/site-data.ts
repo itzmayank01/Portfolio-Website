@@ -99,7 +99,7 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: 'Xebia',
-    role: 'Remote DevOps Engineer Intern',
+    role: 'DevOps Engineer Intern',
     period: 'May 2026 — Jul 2026',
     points: [
       'Implemented security vulnerability detection for Docker images and open-source dependencies using Trivy and Snyk, preventing over 5 critical security incidents.',
